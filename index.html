@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rorymua - Make-up Artist & Hair Stylist</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Meta tags per iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Rorymua">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <!-- Meta tags aggiuntivi -->
+    <meta name="theme-color" content="#ffd700">
+    <meta name="description" content="Roberta Nicoli - Make-up Artist & Hair Stylist">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 25%, #ffd9cc 50%, #ffe6e6 75%, #fff5f5 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Sfondo artistico con forme acquerello animate */
+        .watercolor-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #ffb3ba, #ffc8dd);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob2 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #ffd9cc, #f4c2a0);
+            bottom: -80px;
+            right: -80px;
+            animation-delay: 3s;
+        }
+
+        .blob3 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #ffd700, #daa520);
+            top: 50%;
+            left: 80%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(5deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(-5deg);
+            }
+        }
+
+        /* Contenitore principale */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Card principale */
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Immagine profilo */
+        .profile-section {
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            margin-bottom: 20px;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Nome e titolo */
+        .name {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #2c2c2c;
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .title {
+            font-size: 1.3rem;
+            color: #2c2c2c;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Linea divisoria decorativa */
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            margin: 30px auto;
+            animation: expandWidth 1.5s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100px;
+            }
+        }
+
+        /* Social links */
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            animation: fadeInUp 1.8s ease-out;
+        }
+
+        .social-item {
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 240, 0.9));
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .social-item:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 230, 230, 1));
+        }
+
+        /* Icone social creative */
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        /* Instagram - Cerchio con gradiente */
+        .icon-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .icon-instagram::before {
+            content: '';
+            width: 25px;
+            height: 25px;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .icon-instagram::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+        }
+
+        /* Facebook - Forma geometrica */
+        .icon-facebook {
+            background: linear-gradient(135deg, #4267B2, #1e3a7e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .icon-facebook::before {
+            content: 'f';
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            font-family: serif;
+        }
+
+        /* Email - Busta stilizzata */
+        .icon-email {
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .icon-email::before {
+            content: '';
+            width: 30px;
+            height: 20px;
+            border: 2.5px solid white;
+            border-radius: 3px;
+            position: absolute;
+        }
+
+        .icon-email::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 12px solid white;
+            position: absolute;
+            top: 15px;
+        }
+
+        /* WhatsApp - Bolla chat */
+        .icon-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .icon-whatsapp::before {
+            content: '';
+            width: 28px;
+            height: 28px;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .icon-whatsapp::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-top: 8px solid white;
+            border-right: 8px solid transparent;
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+        }
+
+        .social-item:hover .social-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .social-label {
+            font-size: 0.9rem;
+            color: #2c2c2c;
+            font-weight: 500;
+        }
+
+        .social-detail {
+            font-size: 0.75rem;
+            color: #666;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        /* Immagine biglietto decorativa */
+        .business-card {
+            margin-top: 40px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .business-card img {
+            max-width: 300px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .business-card img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-card {
+                padding: 40px 25px;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+
+            .title {
+                font-size: 1.1rem;
+            }
+
+            .social-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Particelle decorative */
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 3s infinite;
+            z-index: 3;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Pulsanti di azione in fondo */
+        .action-buttons {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-add-home {
+            background: linear-gradient(135deg, #ffd700, #daa520);
+            color: #2c2c2c;
+        }
+
+        .btn-add-home:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-github {
+            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+            color: #2c2c2c;
+        }
+
+        .btn-github:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.4);
+        }
+
+        /* Modal per istruzioni iOS */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideInDown 0.4s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-instructions {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-instructions ol {
+            margin-left: 20px;
+        }
+
+        .modal-instructions li {
+            margin-bottom: 10px;
+        }
+
+        .close-modal {
+            background: linear-gradient(135deg, #ffd700, #daa520);
+            color: #2c2c2c;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-btn {
+                width: 90%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sfondo animato -->
+    <div class="watercolor-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <!-- Contenitore principale -->
+    <div class="container">
+        <div class="main-card">
+            <!-- Sezione profilo -->
+            <div class="profile-section">
+                <img src="profilo.jpg"
+                     alt="Roberta Nicoli"
+                     class="profile-img">
+            </div>
+
+            <!-- Nome e titolo -->
+            <h1 class="name">Roberta Nicoli</h1>
+            <p class="title">𝑴𝒂𝒌𝒆 𝒖𝒑 𝑨𝒓𝒕𝒊𝒔𝒕 & 𝑯𝒂𝒊𝒓 𝑺𝒕𝒚𝒍𝒊𝒔𝒕</p>
+
+            <div class="divider"></div>
+
+            <!-- Link social -->
+            <div class="social-links">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/rorymua/" target="_blank" class="social-item">
+                    <div class="social-icon icon-instagram"></div>
+                    <span class="social-label">Instagram</span>
+                    <span class="social-detail">@rorymua</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/rorymua" target="_blank" class="social-item">
+                    <div class="social-icon icon-facebook"></div>
+                    <span class="social-label">Facebook</span>
+                    <span class="social-detail">/rorymua</span>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:Rorymua@libero.it" class="social-item">
+                    <div class="social-icon icon-email"></div>
+                    <span class="social-label">Email</span>
+                    <span class="social-detail">Rorymua@libero.it</span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/393457334629" target="_blank" class="social-item">
+                    <div class="social-icon icon-whatsapp"></div>
+                    <span class="social-label">WhatsApp</span>
+                    <span class="social-detail">+39 345.73.34.629</span>
+                </a>
+            </div>
+
+            <!-- Biglietto da visita -->
+            <div class="business-card">
+                <img src="biglietto-visita-fronte-roberta.png" alt="Biglietto da visita Rorymua">
+            </div>
+
+            <!-- Pulsanti di azione -->
+            <div class="action-buttons">
+                <button class="action-btn btn-add-home" id="addToHomeBtn">
+                    <span>📱</span>
+                    <span>Aggiungi alla Home Screen</span>
+                </button>
+                <a href="https://github.com/rorymua/rorymua" target="_blank" class="action-btn btn-github">
+                    <span>💻</span>
+                    <span>Visita il Repository</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal istruzioni iOS -->
+    <div id="installModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-header">Aggiungi alla Home Screen</h2>
+            <div class="modal-instructions">
+                <p><strong>Su iOS (iPhone/iPad):</strong></p>
+                <ol>
+                    <li>Tocca il pulsante <strong>Condividi</strong> 📤 in Safari</li>
+                    <li>Scorri e seleziona <strong>"Aggiungi a Home"</strong></li>
+                    <li>Conferma toccando <strong>"Aggiungi"</strong></li>
+                </ol>
+                <p style="margin-top: 20px;"><strong>Su Android:</strong></p>
+                <ol>
+                    <li>Tocca il menu ⋮ del browser</li>
+                    <li>Seleziona <strong>"Aggiungi a schermata Home"</strong></li>
+                    <li>Conferma l'installazione</li>
+                </ol>
+            </div>
+            <button class="close-modal" id="closeModal">Ho capito!</button>
+        </div>
+    </div>
+
+    <!-- Particelle decorative -->
+    <script>
+        // Crea particelle decorative casuali
+        function createSparkles() {
+            const sparkleCount = 15;
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+
+        createSparkles();
+
+        // Effetto parallax leggero al movimento del mouse
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.blob');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 10;
+                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Gestione PWA e "Aggiungi alla Home Screen"
+        let deferredPrompt;
+        const addToHomeBtn = document.getElementById('addToHomeBtn');
+        const installModal = document.getElementById('installModal');
+        const closeModalBtn = document.getElementById('closeModal');
+
+        // Cattura l'evento beforeinstallprompt (Android)
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        // Click sul pulsante "Aggiungi alla Home Screen"
+        addToHomeBtn.addEventListener('click', async () => {
+            // Se è disponibile il prompt PWA (Android/Desktop)
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response: ${outcome}`);
+                deferredPrompt = null;
+            } else {
+                // Mostra istruzioni per iOS o altri browser
+                installModal.style.display = 'block';
+            }
+        });
+
+        // Chiudi il modal
+        closeModalBtn.addEventListener('click', () => {
+            installModal.style.display = 'none';
+        });
+
+        // Chiudi il modal cliccando fuori
+        window.addEventListener('click', (e) => {
+            if (e.target === installModal) {
+                installModal.style.display = 'none';
+            }
+        });
+
+        // Registra il Service Worker per PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Service worker opzionale - non critico se non c'è
+                navigator.serviceWorker.register('sw.js').catch(() => {
+                    console.log('Service Worker non disponibile');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
